@@ -15,7 +15,7 @@ new ones.
 | Beam data for a final analysis | [Gen 1 ProcessedData](gen1/data.md#processeddata) and [BeamClusterTrees](gen1/data.md#beamclustertrees) (blinded) | <span class="badge recommended">Recommended</span> |
 | Neutrino interactions in the tank | [Gen 1 MC central value: tank](gen1/mc.md#cv-tank) | <span class="badge recommended">Recommended</span> |
 | Neutrino interactions in the whole geometry | [Gen 1 MC central value: world](gen1/mc.md#cv-world) | <span class="badge recommended">Recommended</span> |
-| MC with untilted PMTs (detector variation) | [Untilted PMTs](gen1/mc.md#untilted) | <span class="badge available">Available</span> |
+| MC with untilted PMTs (detector variation) | [Untilted PMTs](gen1/ncqe.md#untilted) (NC tuning only) | <span class="badge analysis">Analysis-specific</span> |
 | Data and MC of the NCQE analysis, or MC with the NC tuning | [NCQE analysis](gen1/ncqe.md) | <span class="badge analysis">Analysis-specific</span> |
 | The newest processing | [Gen 2 data](gen2/data.md) | <span class="badge production">In production</span> |
 

@@ -43,7 +43,7 @@ Analysis ntuples made from the ProcessedData above with the BeamClusterAnalysis 
 | Stage | Software | Path |
 |---|---|---|
 | ProcessedData | EBV2, fengyvoid/ToolAnalysis v1.1 | `/pnfs/annie/persistent/processed/processingData_EBV2/processed_EBV2/<run>/` |
-| BeamCluster ntuples | BeamClusterAnalysis toolchain, ToolAnalysis TBD | `/pnfs/annie/persistent/processed/processingData_EBV2/BeamClusterTrees` |
+| BeamCluster ntuples | BeamClusterAnalysis toolchain, fengyvoid/ToolAnalysis v1.1 | `/pnfs/annie/persistent/processed/processingData_EBV2/BeamClusterTrees` |
 
 **Contact:** Steven Doran
 

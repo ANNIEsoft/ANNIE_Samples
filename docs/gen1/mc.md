@@ -13,7 +13,7 @@ Central productions live under
 |---|---|---|
 | GENIE | [ANNIEsoft/GENIE-v3](https://github.com/ANNIEsoft/GENIE-v3) | GENIE v3.0.6, tune G18_10a_02_11a |
 | anniedirt | [ANNIEsoft/anniedirt](https://github.com/ANNIEsoft/anniedirt/tree/genie_3_0_6) | branch `genie_3_0_6` (container image `anniesoft/g4dirt:latest`) |
-| WCSim | [ANNIEsoft/WCSim](https://github.com/ANNIEsoft/WCSim) | [v2.0.0-ANNIE](https://github.com/ANNIEsoft/WCSim/releases/tag/v2.0.0-ANNIE), [v2.1.0-ANNIE](https://github.com/ANNIEsoft/WCSim/releases/tag/v2.1.0-ANNIE) |
+| WCSim | [ANNIEsoft/WCSim](https://github.com/ANNIEsoft/WCSim) | [v2.1.0-ANNIE](https://github.com/ANNIEsoft/WCSim/releases/tag/v2.1.0-ANNIE) |
 | WCSim, NC tuning | [S81D/WCSim](https://github.com/S81D/WCSim) | not yet merged into ANNIEsoft/WCSim |
 
 anniedirt carries the GENIE final-state particles through the rock and hall until they reach the tank
@@ -27,7 +27,8 @@ modelled as a 53° tilt from the panel normal plus a 13.9 cm upward shift along 
 
 **The MC has only been tuned for the tilted configuration, so the tilted geometry is the central value.**
 Before the tilt was found, the MC assumed untilted PMTs. Because the tilt in the simulation is only
-approximate, that untilted geometry is kept as a detector variation.
+approximate, an untilted sample is useful as a detector variation. It currently exists only
+[with the NC tuning](ncqe.md#untilted).
 
 !!! warning "Data after the PMT repairs"
     Data from January 2026 onward (midway through FY26) has the repaired PMTs. The MC has **not** been
@@ -35,7 +36,7 @@ approximate, that untilted geometry is kept as a detector variation.
 
 | Tuning | WCSim settings | Code |
 |---|---|---|
-| **CC tuning** | QE ratio 1.025 set in WCSim; parametric PMT model | [ANNIEsoft/WCSim](https://github.com/ANNIEsoft/WCSim) [v2.0.0-ANNIE](https://github.com/ANNIEsoft/WCSim/releases/tag/v2.0.0-ANNIE), [v2.1.0-ANNIE](https://github.com/ANNIEsoft/WCSim/releases/tag/v2.1.0-ANNIE) |
+| **CC tuning** | QE ratio 1.025 set in WCSim; parametric PMT model | [ANNIEsoft/WCSim](https://github.com/ANNIEsoft/WCSim) [v2.1.0-ANNIE](https://github.com/ANNIEsoft/WCSim/releases/tag/v2.1.0-ANNIE) |
 | **NC tuning** | PMT waveform simulation; PMT collection efficiency; QE ratio 1.50 ([settings](https://github.com/S81D/WCSim/blob/178af99dadd35fa137bd3f194e987e1d2022acf6/macros/tuning_parameters.mac#L14-L22)), multiplied by a further 1.25 for the Hamamatsu and Watchman PMTs ([factor per PMT](https://github.com/S81D/WCSim/blob/178af99dadd35fa137bd3f194e987e1d2022acf6/pmt_qe.txt)) | [S81D/WCSim](https://github.com/S81D/WCSim) (not yet merged into ANNIEsoft/WCSim) |
 
 Unless a sample says otherwise, WCSim uses the Geant4 physics list **FTFP_BERT_HP** with the **ANNRI**
@@ -103,22 +104,9 @@ that reach the detector, about 650, so about 8.4e13 POT per WCSim event · **Pro
 
 ## Detector variations (CC tuning) { #detector-variations }
 
-### Untilted PMTs { #untilted }
-
-<span class="badge available">Available</span>
-
-The central-value GENIE and anniedirt files with the PMTs in their untilted positions (WCSim
-v2.0.0-ANNIE, CC tuning).
-
-| Stage | Software | Path |
-|---|---|---|
-| GENIE, anniedirt | as the [central value](#central-value) | `/pnfs/annie/persistent/simulations/genie3/G1810a0211a/standardv1.0`, `/pnfs/annie/persistent/simulations/g4dirt/G1810a0211a/standardv1.0` |
-| WCSim, tank, PMT | WCSim v2.0.0-ANNIE, untilted PMTs, CC tuning | `/pnfs/annie/persistent/simulations/wcsim/G1810a0211a/standardv2.0.0/tank/pmt` |
-| WCSim, tank, LAPPD | WCSim v2.0.0-ANNIE, untilted PMTs, CC tuning | `/pnfs/annie/persistent/simulations/wcsim/G1810a0211a/standardv2.0.0/tank/lappd` |
-| WCSim, world, PMT | WCSim v2.0.0-ANNIE, untilted PMTs, CC tuning | `/pnfs/annie/persistent/simulations/wcsim/G1810a0211a/standardv2.0.0/world/pmt` |
-| WCSim, world, LAPPD | WCSim v2.0.0-ANNIE, untilted PMTs, CC tuning | `/pnfs/annie/persistent/simulations/wcsim/G1810a0211a/standardv2.0.0/world/lappd` |
-
-**POT:** as the central value · **Produced by:** James Minock · **Contact:** Andy Mastbaum or Steven Doran
+There are none at the moment. The [untilted-PMT samples](../deprecated.md#cc-untilted){ #untilted }
+(`standardv2.0.0`) are deprecated. Variations with the NC tuning are on the
+[NCQE analysis](ncqe.md#variations) page.
 
 ## NC-tuned samples { #nc-samples }
 

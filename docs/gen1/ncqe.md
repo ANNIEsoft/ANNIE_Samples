@@ -139,13 +139,13 @@ instead. The `neutinfo` tree in each `ghep` file gives the GENIE entry that each
 
 Each replaced event is simulated several times, so weight every copy:
 
-| Runs | Event weight | Path |
-|---|---|---|
-| 0–9 | 1/10 (`SI`: 1) | `/pnfs/annie/persistent/users/doran/NEUT_stage3/{R2,R3,SI}` |
-| 10–139 | 1/40 | `/pnfs/annie/persistent/users/doran/NEUT_stats/{R2,R3,SI}` |
+| Runs | Event weight | Path | Ntuple files |
+|---|---|---|---|
+| 0–9 | 1/10 (`SI`: 1) | `/pnfs/annie/persistent/users/doran/NEUT_stage3/{R2,R3,SI}` | 10 each |
+| 10–139 | 1/40 | `/pnfs/annie/persistent/users/doran/NEUT_stats/{R2,R3,SI}` | R2 126, R3 128, SI 129 |
 
-Each has `ghep`, `anniedirt`, `wcsim` and `toolchain` (ntuples) folders. Only these 140 runs exist, and a few
-are missing. The ntuples have no GENIE multisim weights.
+Each has `ghep`, `anniedirt`, `wcsim` and `toolchain` (ntuples) folders. Only runs 0–139 exist. The
+ntuples have no GENIE multisim weights.
 
 ## Skyshine neutrons { #skyshine }
 

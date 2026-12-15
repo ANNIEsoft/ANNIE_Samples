@@ -24,7 +24,7 @@ One or two sentences: what the sample is and what it is for. Caveats, if any.
 | Stage | Software | Path |
 |---|---|---|
 | GENIE | GENIE v3.0.6, G18_10a_02_11a | `/pnfs/annie/persistent/...` |
-| WCSim, PMT | WCSim v2.0.0-ANNIE, CC tuning | `/pnfs/annie/persistent/...` |
+| WCSim, PMT | WCSim v2.1.0-ANNIE, CC tuning | `/pnfs/annie/persistent/...` |
 
 **Events / POT:** ... · **Contact:** ... · **Request:** [#N](https://github.com/ANNIEsoft/ANNIE_Samples/issues/N)
 ```
