@@ -33,7 +33,7 @@ Filtered data ntuples of cluster candidates, extracted from data BeamCluster ntu
 cuts in [S81D/MC_tuning](https://github.com/S81D/MC_tuning) and
 [S81D/AmBe_neutron_candidates](https://github.com/S81D/AmBe_neutron_candidates). Used to
 [tune the detector simulation](mc.md#tunings); the matching WCSim samples are under
-[MC tuning samples](mc.md#mc-tuning-samples).
+[MC tuning samples](ncqe.md#tuning-samples).
 
 | File | Sample | Event building | Path |
 |---|---|---|---|

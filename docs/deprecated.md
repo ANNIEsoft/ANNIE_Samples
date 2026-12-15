@@ -34,3 +34,10 @@ samples for the tilt and for Yue Feng's LAPPD modifications.
 | Stage | Path | Contents |
 |---|---|---|
 | WCSim | `/pnfs/annie/persistent/simulations/wcsim/G1810a0211a/standardv2.0.0_tilt` | `tank`, `world` (each `pmt`, `lappd`) |
+
+### NC-tuned detector variations with base GENIE { #nc-variations-base }
+
+<span class="badge deprecated">Deprecated</span>
+
+**Removed from disk in December 2026:** the `QGSP_BIC_HP`, `QGSP_INCLXX_HP` and `rce_0.95` samples made from
+base GENIE. Replaced by the [variations of the empirical ¹⁶O model](gen1/ncqe.md#physics-list).

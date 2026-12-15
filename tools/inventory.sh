@@ -35,9 +35,15 @@ DEFAULT_PATHS=(
   /pnfs/annie/persistent/users/doran/GENIE-016-empirical-model
   /pnfs/annie/persistent/users/doran/WCSim_genie_untilted_samples
   /pnfs/annie/persistent/users/doran/WCSim_genie_physics_list_variations
-  /pnfs/annie/persistent/users/doran/WCSim_genie_VARY_QE_SCALE_samples
+  /pnfs/annie/persistent/users/doran/GENIE_CV_physics_list_variation
+  /pnfs/annie/persistent/users/doran/GENIE_CV_default_geometry_no_tilt_MC_ToolChain
+  /pnfs/annie/persistent/users/doran/vertex_error
+  /pnfs/annie/persistent/users/doran/NEUT_stage3
+  /pnfs/annie/persistent/users/doran/NEUT_stats
   /pnfs/annie/persistent/users/doran/WCSim_AmBe_samples
   /pnfs/annie/persistent/users/doran/WCSim_dirt_samples
+  /pnfs/annie/persistent/users/doran/WCSim_thru_samples
+  /pnfs/annie/persistent/users/doran/WCSim_tuning_BC_root_files
   /pnfs/annie/persistent/users/doran/simulated_skyshine
 )
 

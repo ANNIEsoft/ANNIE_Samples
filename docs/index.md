@@ -16,6 +16,7 @@ new ones.
 | Neutrino interactions in the tank | [Gen 1 MC central value: tank](gen1/mc.md#cv-tank) | <span class="badge recommended">Recommended</span> |
 | Neutrino interactions in the whole geometry | [Gen 1 MC central value: world](gen1/mc.md#cv-world) | <span class="badge recommended">Recommended</span> |
 | MC with untilted PMTs (detector variation) | [Untilted PMTs](gen1/mc.md#untilted) | <span class="badge available">Available</span> |
+| Data and MC of the NCQE analysis, or MC with the NC tuning | [NCQE analysis](gen1/ncqe.md) | <span class="badge analysis">Analysis-specific</span> |
 | The newest processing | [Gen 2 data](gen2/data.md) | <span class="badge production">In production</span> |
 
 ## How this site is organised

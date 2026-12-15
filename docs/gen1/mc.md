@@ -36,7 +36,7 @@ approximate, that untilted geometry is kept as a detector variation.
 | Tuning | WCSim settings | Code |
 |---|---|---|
 | **CC tuning** | QE ratio 1.025 set in WCSim; parametric PMT model | [ANNIEsoft/WCSim](https://github.com/ANNIEsoft/WCSim) [v2.0.0-ANNIE](https://github.com/ANNIEsoft/WCSim/releases/tag/v2.0.0-ANNIE), [v2.1.0-ANNIE](https://github.com/ANNIEsoft/WCSim/releases/tag/v2.1.0-ANNIE) |
-| **NC tuning** | PMT waveform simulation; PMT collection efficiency; QE ratio 1.50 | [S81D/WCSim](https://github.com/S81D/WCSim) (not yet merged into ANNIEsoft/WCSim) |
+| **NC tuning** | PMT waveform simulation; PMT collection efficiency; QE ratio 1.50 ([settings](https://github.com/S81D/WCSim/blob/178af99dadd35fa137bd3f194e987e1d2022acf6/macros/tuning_parameters.mac#L14-L22)), multiplied by a further 1.25 for the Hamamatsu and Watchman PMTs ([factor per PMT](https://github.com/S81D/WCSim/blob/178af99dadd35fa137bd3f194e987e1d2022acf6/pmt_qe.txt)) | [S81D/WCSim](https://github.com/S81D/WCSim) (not yet merged into ANNIEsoft/WCSim) |
 
 Unless a sample says otherwise, WCSim uses the Geant4 physics list **FTFP_BERT_HP** with the **ANNRI**
 neutron-capture model.
@@ -122,93 +122,43 @@ v2.0.0-ANNIE, CC tuning).
 
 ## NC-tuned samples { #nc-samples }
 
-Samples made for the NCQE analysis with the NC tuning: world volume, tilted and shifted PMTs, PMT files
-only, unless stated otherwise. **Contact:** Steven Doran.
+World-volume samples with the NC tuning, made for the NCQE analysis. They are all on the
+[NCQE analysis](ncqe.md){ #special } page:
 
-### NC tuning: GENIE-Base { #nc-tuning }
-
-<span class="badge analysis">Analysis-specific</span>
-
-A separate GENIE and anniedirt production with the same GENIE build and configuration as the central
-value: statistically independent, but otherwise nearly identical. Simulated in WCSim with both the NC
-and the CC tuning.
-
-| Stage | Software | Path |
-|---|---|---|
-| GENIE (ghep, gst, POT) | GENIE v3.0.6, G18_10a_02_11a | `/pnfs/annie/persistent/users/doran/GENIE-Base/genie` |
-| anniedirt | anniedirt `genie_3_0_6` | `/pnfs/annie/persistent/users/doran/GENIE-Base/anniedirt/annie` |
-| WCSim, PMT, **NC tuning** | [S81D/WCSim](https://github.com/S81D/WCSim), tilted PMTs | `/pnfs/annie/persistent/users/doran/GENIE-Base/wcsim/pmts` |
-| WCSim, PMT, CC tuning | WCSim v2.1.0-ANNIE (as the central value), tilted PMTs | `/pnfs/annie/persistent/users/doran/GENIE-Base/wcsim/CC_tuning` |
-
-**POT:** about 4.4e20 in 4000 files
-
-### Detector variations (NC tuning) { #nc-variations }
-
-<span class="badge analysis">Analysis-specific</span>
-
-WCSim with the NC tuning, each changing one thing. The input is the central-value world GENIE and
-anniedirt files ([`standardv1.0/world`](#cv-world)), **not** GENIE-Base:
-`/pnfs/annie/persistent/simulations/genie3/G1810a0211a/standardv1.0/world` and
-`/pnfs/annie/persistent/simulations/g4dirt/G1810a0211a/standardv1.0/world`.
-
-| Variation | What changes | Path |
-|---|---|---|
-| Untilted PMTs | PMTs in their untilted positions | `/pnfs/annie/persistent/users/doran/WCSim_genie_untilted_samples` |
-| Physics list: QGSP_BIC_HP | Geant4 physics list (instead of FTFP_BERT_HP with ANNRI) | `/pnfs/annie/persistent/users/doran/WCSim_genie_physics_list_variations/QGSP_BIC_HP` |
-| Physics list: QGSP_INCLXX_HP | Geant4 physics list (instead of FTFP_BERT_HP with ANNRI) | `/pnfs/annie/persistent/users/doran/WCSim_genie_physics_list_variations/QGSP_INCLXX_HP` |
-| QE scale | NC tuning shifted by its assigned uncertainty: tuned to Michel electrons instead, with the same waveform simulation and tuning machinery | `/pnfs/annie/persistent/users/doran/WCSim_genie_VARY_QE_SCALE_samples/rce_0.95` |
-
-## Alternative models (fake data) { #alternative-models }
-
-### GENIE with the empirical ¹⁶O model { #genie-o16 }
-
-<span class="badge analysis">Analysis-specific</span>
-
-GENIE with the updated oxygen model used in the NCQE analysis
-([S81D/GENIE-v3-O16](https://github.com/S81D/GENIE-v3-O16)), in the world volume, then anniedirt and
-WCSim with the NC tuning and tilted PMTs, PMT files only.
-
-| Stage | Software | Path |
-|---|---|---|
-| GENIE (ghep, gst, POT) | S81D/GENIE-v3-O16 | `/pnfs/annie/persistent/users/doran/GENIE-016-empirical-model/genie` |
-| anniedirt | anniedirt `genie_3_0_6` | `/pnfs/annie/persistent/users/doran/GENIE-016-empirical-model/anniedirt/annie` |
-| WCSim, PMT, NC tuning | [S81D/WCSim](https://github.com/S81D/WCSim), tilted PMTs | `/pnfs/annie/persistent/users/doran/GENIE-016-empirical-model/wcsim/pmts` |
-
-**POT:** about 4.4e20 in 4000 files · **Contact:** Steven Doran
-
-## Special samples { #special }
-
-### MC tuning samples (NC tuning) { #mc-tuning-samples }
-
-<span class="badge analysis">Analysis-specific</span>
-
-WCSim samples (tilted PMTs, NC tuning) that match the
-[MC tuning data](calibration.md#mc-tuning-data). Tuning code:
-[S81D/MC_tuning](https://github.com/S81D/MC_tuning).
-
-| Sample | Path |
+| Sample | Use |
 |---|---|
-| AmBe source: ports 1, 3, 4 and 5, each at z = −100, −50, 0, 50, 100 cm (one directory per position, e.g. `port1_z0_QE_1.50_WB_ETEL_LUX_1.0_HM_WM_1.25`) | `/pnfs/annie/persistent/users/doran/WCSim_AmBe_samples/PMT_tilt/QE_1.50_HM_1.25` |
-| Michel electrons | `/pnfs/annie/persistent/users/doran/WCSim_dirt_samples/PMT_tilt/QE_1.50_HM_1.25` |
-| Michel electrons, more statistics | `/pnfs/annie/persistent/users/doran/WCSim_dirt_samples/PMT_tilt/QE_1.50_HM_1.25_2` |
+| [GENIE-Base](ncqe.md#genie-base) | Standard GENIE. A central value for any analysis that needs the NC tuning |
+| [Empirical ¹⁶O model](ncqe.md#central-value){ #genie-o16 } | The NCQE central value |
+| [Detector variations](ncqe.md#variations){ #nc-variations } | Physics list, energy scale, untilted PMTs, vertex resolution |
+| [NEUT](ncqe.md#neut){ #alternative-models } | NC quasi-elastic events on ¹⁶O only, not a full simulation |
+| [Skyshine neutrons](ncqe.md#skyshine){ #skyshine } | Neutron gun |
+| [Tuning samples](ncqe.md#tuning-samples){ #mc-tuning-samples } | AmBe, Michel electrons, through-going muons |
 
-**Contact:** Steven Doran
+## GENIE-Base with the CC tuning { #nc-tuning }
 
-### Skyshine neutrons { #skyshine }
+<span class="badge available">Available</span>
 
-<span class="badge analysis">Analysis-specific</span>
+A second, statistically independent world sample with the same GENIE build and tune as the
+[central value](#central-value). It was generated with a smaller flux window and rock box, so each file holds
+more POT (about 1.13e17 instead of 5.5e16). The same events with the NC tuning are on the
+[NCQE analysis](ncqe.md#genie-base) page.
 
-Neutron-gun WCSim samples of skyshine neutrons (NC tuning), from Steven Doran's thesis
-([DocDB 6712](https://annie-docdb.fnal.gov/cgi-bin/sso/ShowDocument?docid=6712)). The directories `1/`,
-`2/` and `3/` have the same configuration; together they give more statistics.
+| Stage | Software | Path | Files | Size |
+|---|---|---|---|---|
+| GENIE, anniedirt | as [GENIE-Base](ncqe.md#genie-base) | `/pnfs/annie/persistent/users/doran/GENIE-Base/genie`, `/pnfs/annie/persistent/users/doran/GENIE-Base/anniedirt/annie` | 4000, 3996 | 112 GB |
+| WCSim, PMT | WCSim v2.1.0-ANNIE (as the central value), tilted PMTs | `/pnfs/annie/persistent/users/doran/GENIE-Base/wcim/CC_tuning` | 3994 | 57 GB |
+| MC ntuples | ANNIEsoft/ToolAnalysis [`Application`, 3 November 2026](https://github.com/ANNIEsoft/ToolAnalysis/tree/adf78f9ecc3624cb1e0750e8a3de88cdf77d657e) | `/pnfs/annie/persistent/users/doran/GENIE-Base/MC_toolchain/CC_tuning` | 3932 | 86 GB |
 
-| Stage | Software | Path |
-|---|---|---|
-| WCSim, PMT | S81D/WCSim, NC tuning | `/pnfs/annie/persistent/users/doran/simulated_skyshine` |
+**POT:** 4.430e20 (ntuples) · **Contact:** Steven Doran
 
-**Contact:** Steven Doran
+**Note:** the WCSim folder is spelled `wcim`.
 
 ## MC ntuples { #mc-ntuples }
 
-None listed yet. Official MC ntuples will come from
+- **CC analysis:** [GENIE-Base with the CC tuning](#nc-tuning), made with the main ToolAnalysis branch
+  ([`Application`, 3 November 2026](https://github.com/ANNIEsoft/ToolAnalysis/tree/adf78f9ecc3624cb1e0750e8a3de88cdf77d657e))
+- **NC analysis:** [NCQE analysis](ncqe.md), made with S81D/ToolAnalysis
+  [`ncqe-mc-production-2026-10`](https://github.com/S81D/ToolAnalysis/tree/ncqe-mc-production-2026-10)
+
+The [central value](#central-value) itself has no ntuples yet; they will come from
 [ANNIE_MC_Production](https://github.com/S81D/ANNIE_MC_Production).

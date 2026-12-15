@@ -51,6 +51,10 @@ validation:
   links:
     anchors: warn
 
+# Old URLs kept as short pointers to where the content moved.
+not_in_nav: |
+  gen1/analysis-specific.md
+
 nav:
   - Home: index.md
   - Getting started: getting-started.md
@@ -58,8 +62,8 @@ nav:
   - Generation 1:
       - Data: gen1/data.md
       - Calibration and tuning data: gen1/calibration.md
-      - Analysis-specific data: gen1/analysis-specific.md
       - MC: gen1/mc.md
+      - NCQE analysis: gen1/ncqe.md
   - Generation 2:
       - Data: gen2/data.md
       - MC: gen2/mc.md
