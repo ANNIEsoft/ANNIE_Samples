@@ -105,8 +105,10 @@ that reach the detector, about 650, so about 8.4e13 POT per WCSim event · **Pro
 ## Detector variations (CC tuning) { #detector-variations }
 
 There are none at the moment. The [untilted-PMT samples](../deprecated.md#cc-untilted){ #untilted }
-(`standardv2.0.0`) are deprecated. Variations with the NC tuning are on the
-[NCQE analysis](ncqe.md#variations) page.
+(`standardv2.0.0`) are deprecated: on top of the QE ratio of 1.025, they apply an extra QE factor for each PMT,
+which the tilted central value doesn't have. The two therefore differ by more than the tilt.
+
+Variations with the NC tuning are on the [NCQE analysis](ncqe.md#variations) page.
 
 ## NC-tuned samples { #nc-samples }
 
