@@ -37,7 +37,7 @@ approximate, an untilted sample is useful as a detector variation. It currently 
 | Tuning | WCSim settings | Code |
 |---|---|---|
 | **CC tuning** | QE ratio 1.025 set in WCSim; parametric PMT model | [ANNIEsoft/WCSim](https://github.com/ANNIEsoft/WCSim) [v2.1.0-ANNIE](https://github.com/ANNIEsoft/WCSim/releases/tag/v2.1.0-ANNIE) |
-| **NC tuning** | PMT waveform simulation; PMT collection efficiency; QE ratio 1.50 ([settings](https://github.com/S81D/WCSim/blob/178af99dadd35fa137bd3f194e987e1d2022acf6/macros/tuning_parameters.mac#L14-L22)), multiplied by a further 1.25 for the Hamamatsu and Watchman PMTs ([factor per PMT](https://github.com/S81D/WCSim/blob/178af99dadd35fa137bd3f194e987e1d2022acf6/pmt_qe.txt)) | [S81D/WCSim](https://github.com/S81D/WCSim) (not yet merged into ANNIEsoft/WCSim) |
+| **NC tuning** | PMT waveform simulation; PMT collection efficiency; QE ratio 1.50 ([settings](https://github.com/S81D/WCSim/blob/178af99dadd35fa137bd3f194e987e1d2022acf6/macros/tuning_parameters.mac#L14-L22)), multiplied by a further 1.25 for the Hamamatsu and Watchman PMTs ([factor per PMT](https://github.com/S81D/WCSim/blob/178af99dadd35fa137bd3f194e987e1d2022acf6/pmt_qe.txt)) | [S81D/WCSim](https://github.com/S81D/WCSim) [ncqe-nc-tuning-v1](https://github.com/S81D/WCSim/tree/ncqe-nc-tuning-v1) (not yet merged into ANNIEsoft/WCSim) |
 
 Unless a sample says otherwise, WCSim uses the Geant4 physics list **FTFP_BERT_HP** with the **ANNRI**
 neutron-capture model.
